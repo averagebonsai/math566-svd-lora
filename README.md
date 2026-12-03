@@ -8,6 +8,20 @@ In these two notebooks, I compare 2 different model checkpoints: `distilbert-bas
 
 I demonstrate that at a suitable rank of 16 ≤ r ≤ 64, a low-rank approximation of these weight matrices retains a significant portion of its Frobenius norm (a measure of magnitude with links to RMSE), sustains near-identical performance on a downstream text classification task, while reducing total training parameters across these matrices by 65-80% across these matrices. Even though these matrices only constitute roughly 16% of the total number of training parameters across BERT, these savings are still significant. Beyond this, these results also suggest that model checkpoints/changes need not be saved in its original dimensions, but in the form of its low-rank approximations, allowing for memory savings.
 
+<p align="center">
+<img width="697" height="466" alt="Image2" src="https://github.com/user-attachments/assets/72af31e6-18b9-4c67-a6e8-0fc9a86059a1" />
+</p>
+<p align="center">
+<i> Figure 1: r=32 allows for 90% storage reduction while retaining around 75% of its Frobenius norm </i> 
+</p>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<p align="center">
+<img width="1108" height="260" alt="Image1" src="https://github.com/user-attachments/assets/5982cd6a-8242-468e-b49a-cc7e22adffb7" />
+</p>
+<p align="center">
+<i> Figure 2: For r=32, we observe a 90% reduction in training parameter count with negligible downstream task impact. </i>
+</p>
+
 No separate finetuning of the models were conducted in this demonstration. It's also important to note that (1) While SVD was used to justify LoRA, it is unclear (to the best of my knowledge) whether LoRA's design was indeed inspired by SVD; (2) These experiments do not point to any novel insight on how LoRA can be (better) implemented, but instead draws similarities between them. I am also aware that the architecture behind LoRA and SVD differ -- e.g LoRA only has 2 matrices A and B, of which neither matrix's columns need form an orthonormal basis in some dimension.
 
 More than anything, this is a good theoretical exercise to demonstate that I have been paying attention in class.
